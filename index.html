@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Priyam Adhikary | Robotics Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#00f5ff;--green:#39ff14;--purple:#7b2fff;--bg:#060810;--card:rgba(13,15,26,0.88);--border:rgba(0,245,255,0.15);--text:#e0e6f0;--muted:#6b7a99}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#060810}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(6,8,16,0.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:monospace;font-size:1.15rem;color:var(--cyan);letter-spacing:3px}
+.logo b{color:var(--green)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{color:var(--muted);text-decoration:none;font-family:monospace;font-size:.82rem;letter-spacing:1px;cursor:pointer;transition:color .3s}
+nav a:hover{color:var(--cyan)}
+
+/* HERO */
+#hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1fr 500px;align-items:center;padding:6rem 5vw 3rem;gap:2rem;max-width:1200px;margin:0 auto}
+@media(max-width:900px){#hero{grid-template-columns:1fr}#robot-wrap{display:none}}
+.hero-tag{display:inline-block;font-family:monospace;font-size:.75rem;color:var(--cyan);border:1px solid var(--border);padding:.4rem 1.2rem;border-radius:20px;margin-bottom:1.4rem;background:rgba(0,245,255,.05);letter-spacing:2px}
+.hero-name{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;background:linear-gradient(135deg,#fff 30%,var(--cyan) 70%,var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.9rem}
+#tw{font-family:monospace;font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--cyan);min-height:1.4rem;margin-bottom:1.3rem}
+.hero-desc{color:var(--muted);max-width:540px;line-height:1.9;margin-bottom:2.2rem;font-size:.95rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:900px){.btns{justify-content:center}}
+.btn{padding:.72rem 1.8rem;border-radius:8px;font-family:monospace;font-size:.83rem;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all .3s;border:none;display:inline-block}
+.btn-p{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-weight:700}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,245,255,.35)}
+.btn-o{background:transparent;color:var(--cyan);border:1px solid var(--cyan)!important}
+.btn-o:hover{background:rgba(0,245,255,.1);transform:translateY(-3px)}
+
+/* SPLINE ROBOT */
+#robot-wrap{position:relative;width:500px;height:540px}
+#robot-wrap spline-viewer{width:100%;height:100%;--spline-logo:none}
+
+/* SECTIONS */
+.s{position:relative;z-index:1;padding:6rem 5vw 4rem}
+.s-inner{max-width:1100px;margin:0 auto}
+.lbl{font-family:monospace;font-size:.7rem;color:var(--cyan);letter-spacing:3px;margin-bottom:.4rem}
+.sec-title{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;background:linear-gradient(90deg,#fff 50%,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2.5rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:.93rem}
+.about-text strong{color:var(--cyan)}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.skill{background:rgba(0,245,255,.05);border:1px solid var(--border);border-radius:6px;padding:.58rem 1rem;font-family:monospace;font-size:.77rem;color:var(--cyan);transition:all .3s;cursor:default}
+.skill:hover{background:rgba(0,245,255,.12);border-color:var(--cyan);transform:translateX(4px)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.2rem}
+.exp{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;padding:1.4rem;backdrop-filter:blur(8px);transition:border-color .3s,transform .3s}
+.exp:hover{border-left-color:var(--green);transform:translateX(5px)}
+.exp-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.3rem}
+.exp-role{font-weight:600;color:#fff;font-size:.95rem}
+.exp-date{font-family:monospace;font-size:.7rem;color:var(--cyan)}
+.exp-org{color:var(--muted);font-size:.82rem;margin-bottom:.6rem}
+.exp-ul{list-style:none}
+.exp-ul li{color:var(--muted);font-size:.84rem;line-height:1.7;padding-left:.9rem;position:relative;margin-bottom:.2rem}
+.exp-ul li::before{content:'▹';position:absolute;left:0;color:var(--cyan)}
+
+/* PROJECTS */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;backdrop-filter:blur(8px)}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 16px 50px rgba(0,245,255,.13)}
+.card-vid{aspect-ratio:16/9;background:linear-gradient(135deg,#0d0f1a,#1a1040);position:relative;overflow:hidden}
+.card-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.vid-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;height:100%;color:var(--muted)}
+.play{width:46px;height:46px;border-radius:50%;background:rgba(0,245,255,.12);border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center}
+.add-vid{background:rgba(0,245,255,.07);border:1px dashed rgba(0,245,255,.3);color:var(--cyan);padding:.28rem .85rem;border-radius:4px;font-size:.7rem;font-family:monospace;cursor:pointer;transition:all .3s}
+.add-vid:hover{background:rgba(0,245,255,.15)}
+.card-body{padding:1.3rem}
+.card-title{font-size:.98rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.card-desc{color:var(--muted);font-size:.84rem;line-height:1.7;margin-bottom:.85rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.tag{font-family:monospace;font-size:.67rem;padding:.2rem .55rem;border-radius:4px;background:rgba(0,245,255,.07);color:var(--cyan);border:1px solid rgba(0,245,255,.18)}
+.gh-link{color:var(--green);font-size:.8rem;text-decoration:none;font-family:monospace;cursor:pointer;transition:color .3s}
+.gh-link:hover{color:var(--cyan)}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.bc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;cursor:pointer;transition:transform .3s,border-color .3s;backdrop-filter:blur(8px)}
+.bc:hover{transform:translateY(-5px);border-color:var(--purple)}
+.bc-date{font-family:monospace;font-size:.7rem;color:var(--muted);margin-bottom:.6rem}
+.bc-title{font-size:.96rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.bc-ex{color:var(--muted);font-size:.82rem;line-height:1.7}
+.bc-read{color:var(--cyan);font-size:.76rem;margin-top:.85rem;font-family:monospace}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}}
+.contact-info h3{font-size:1.15rem;margin-bottom:.85rem;color:#fff;font-weight:600}
+.contact-info p{color:var(--muted);line-height:1.85;margin-bottom:1.3rem;font-size:.88rem}
+.clinks{display:flex;flex-direction:column;gap:.75rem}
+.cl{display:flex;align-items:center;gap:.75rem;color:var(--muted);font-size:.86rem;cursor:pointer;transition:color .3s;text-decoration:none}
+.cl:hover{color:var(--cyan)}
+.cl .ico{color:var(--cyan);font-size:1rem;width:1.4rem;text-align:center;flex-shrink:0}
+.form-wrap{width:100%}
+form{display:flex;flex-direction:column;gap:.9rem;width:100%}
+.fg{display:flex;flex-direction:column;gap:.32rem;width:100%}
+.fg label{font-family:monospace;font-size:.68rem;color:var(--cyan);letter-spacing:1px}
+.fg input,.fg textarea{background:rgba(13,15,26,.95);border:1px solid var(--border);border-radius:7px;padding:.68rem .95rem;color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:.87rem;outline:none;transition:border-color .3s;width:100%}
+.fg input:focus,.fg textarea:focus{border-color:var(--cyan)}
+.fg textarea{resize:vertical;min-height:110px}
+#success-box{display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2.5rem 1.5rem;background:rgba(57,255,20,.06);border:1px solid var(--green);border-radius:12px;text-align:center;width:100%}
+#success-box .check{width:58px;height:58px;border-radius:50%;background:rgba(57,255,20,.12);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:300;align-items:center;justify-content:center}
+.modal-ov.on{display:flex}
+.modal{background:#0d0f1a;border:1px solid var(--border);border-radius:14px;padding:2rem;width:90%;max-width:440px}
+.modal h3{color:#fff;margin-bottom:.5rem}
+.modal p{color:var(--muted);font-size:.82rem;line-height:1.6;margin-bottom:1.2rem}
+.modal input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.68rem 1rem;color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:.87rem;outline:none;transition:border-color .3s;margin-bottom:1rem}
+.modal input:focus{border-color:var(--cyan)}
+.modal-btns{display:flex;gap:.7rem;justify-content:flex-end}
+
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 5vw;position:relative;z-index:1}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem;font-family:monospace;position:relative;z-index:1}
+footer span{color:var(--cyan)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- VIDEO MODAL -->
+<div class="modal-ov" id="vmod">
+  <div class="modal">
+    <h3>Add Project Video</h3>
+    <p>Paste a <strong style="color:var(--cyan)">YouTube link</strong> to embed in the card.</p>
+    <input type="text" id="vurl" placeholder="https://youtube.com/watch?v=…"/>
+    <div class="modal-btns">
+      <button class="btn btn-o" style="padding:.48rem 1.1rem;font-size:.78rem" onclick="closeVmod()">Cancel</button>
+      <button class="btn btn-p" style="padding:.48rem 1.1rem;font-size:.78rem" onclick="saveVid()">Embed</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="logo">PA<b>.</b></div>
+  <ul>
+    <li><a onclick="goto('about')">about</a></li>
+    <li><a onclick="goto('experience')">exp</a></li>
+    <li><a onclick="goto('projects')">projects</a></li>
+    <li><a onclick="goto('blog')">blog</a></li>
+    <li><a onclick="goto('contact')">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative;z-index:1">
+<div id="hero">
+  <div>
+    <div class="hero-tag">// ROBOTICS ENGINEER IN PROGRESS</div>
+    <h1 class="hero-name">Priyam Adhikary</h1>
+    <div id="tw"></div>
+    <p class="hero-desc">Pre-final year EE student at Jadavpur University — building autonomous systems, wrangling ROS 2, and making robots do interesting things.</p>
+    <div class="btns">
+      <button class="btn btn-p" onclick="goto('projects')">View Projects</button>
+      <button class="btn btn-o" onclick="xlink('https://github.com/mr-priyam')">GitHub ↗</button>
+    </div>
+  </div>
+  <!-- ✅ REAL SPLINE ROBOT — works on deployed site -->
+  <div id="robot-wrap">
+    <spline-viewer url="https://prod.spline.design/i-oQPmiqbje9im9a/scene.splinecode"></spline-viewer>
+  </div>
+</div>
+</div>
+
+<div class="div"></div>
+
+<!-- ABOUT -->
+<section id="about" class="s">
+  <div class="s-inner">
+    <div class="lbl">// 01. ABOUT</div>
+    <h2 class="sec-title">Who I Am</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a <strong>pre-final year Electrical Engineering student</strong> at Jadavpur University, passionate about robotics and autonomous systems. I thrive at the intersection of hardware and software — from writing ROS 2 nodes to wiring up actuators.</p>
+        <p>I've had the chance to intern at <strong>IIT Gandhinagar's Robotics Lab</strong>, train at <strong>Siemens SITRAIN</strong>, and lead software development for <strong>Team Obseract's Mars rover</strong> at the International Rover Challenge.</p>
+        <p>Currently seeking a <strong>robotics-focused internship</strong> to contribute to real-world robotic system development and research.</p>
+      </div>
+      <div class="skill-grid">
+        <div class="skill">🐍 Python</div><div class="skill">⚙️ C</div>
+        <div class="skill">🤖 ROS 2</div><div class="skill">🌍 Gazebo / RViz</div>
+        <div class="skill">🐧 Linux</div><div class="skill">🔧 Git / GitHub</div>
+        <div class="skill">📐 AutoCAD</div><div class="skill">📊 MATLAB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="s">
+  <div class="s-inner">
+    <div class="lbl">// 02. EXPERIENCE</div>
+    <h2 class="sec-title">Where I've Worked</h2>
+    <div class="exp-list">
+      <div class="exp reveal">
+        <div class="exp-row"><div class="exp-role">Software Team Lead — International Rover Challenge</div><div class="exp-date">2025 – Present</div></div>
+        <div class="exp-org">Team Obseract, Jadavpur University</div>
+        <ul class="exp-ul">
+          <li>Leading software architecture and system integration for a Mars-rover-class robotic platform.</li>
+          <li>Responsible for motion control logic, autonomy pipeline, and cross-subsystem coordination.</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <div class="exp-row"><div class="exp-role">Summer Intern — Robotics System</div><div class="exp-date">July – Aug 2025</div></div>
+        <div class="exp-org">IIT Gandhinagar – Robotics Lab</div>
+        <ul class="exp-ul">
+          <li>Worked on a biomimetic elephant robot with a tendon-driven continuum trunk and cam-actuated mechanisms.</li>
+          <li>Integrated control electronics; supported experimental validation for a manuscript submitted to iNaCoMM 2025.</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <div class="exp-row"><div class="exp-role">Basic Mechatronics Training (BMEX)</div><div class="exp-date">June – July 2025</div></div>
+        <div class="exp-org">Siemens SITRAIN – Nashik</div>
+        <ul class="exp-ul">
+          <li>Trained in industrial components — motors, drives, sensors, and PLC fundamentals.</li>
+          <li>Hands-on exposure to electro-pneumatic and hydraulic systems used in industrial automation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="s">
+  <div class="s-inner">
+    <div class="lbl">// 03. PROJECTS</div>
+    <h2 class="sec-title">Things I've Built</h2>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="card-vid" id="vid-0"><div class="vid-ph"><div class="play">▶</div><button class="add-vid" onclick="openVmod(0)">+ Add YouTube video</button></div></div>
+        <div class="card-body"><div class="card-title">Autonomous Maze Solver</div><div class="card-desc">LiDAR-based autonomous maze-solving robot in ROS 2. Sensor fusion and path planning without human input.</div><div class="tags"><span class="tag">ROS 2</span><span class="tag">LiDAR</span><span class="tag">Python</span><span class="tag">Gazebo</span></div><span class="gh-link" onclick="xlink('https://github.com/mr-priyam')">→ GitHub</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-vid" id="vid-1"><div class="vid-ph"><div class="play">▶</div><button class="add-vid" onclick="openVmod(1)">+ Add YouTube video</button></div></div>
+        <div class="card-body"><div class="card-title">Face Tracking Camera</div><div class="card-desc">OpenCV + PID face-tracking robot. Detects and locks onto a face, adjusting servo angles in real time.</div><div class="tags"><span class="tag">OpenCV</span><span class="tag">PID</span><span class="tag">Python</span><span class="tag">Servo</span></div><span class="gh-link" onclick="xlink('https://github.com/mr-priyam')">→ GitHub</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-vid" id="vid-2"><div class="vid-ph"><div class="play">▶</div><button class="add-vid" onclick="openVmod(2)">+ Add YouTube video</button></div></div>
+        <div class="card-body"><div class="card-title">Biomimetic Elephant Robot</div><div class="card-desc">Tendon-driven continuum trunk at IIT Gandhinagar. Actuator interfacing and hardware-software co-design.</div><div class="tags"><span class="tag">Continuum Robotics</span><span class="tag">Actuators</span><span class="tag">Research</span></div><span class="gh-link" onclick="xlink('https://github.com/mr-priyam')">→ GitHub</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-vid" id="vid-3"><div class="vid-ph"><div class="play">▶</div><button class="add-vid" onclick="openVmod(3)">+ Add YouTube video</button></div></div>
+        <div class="card-body"><div class="card-title">Mars Rover – Team Obseract</div><div class="card-desc">Software architecture for a Mars-rover-class platform at IRC. Motion control, autonomy pipeline, and MCU interfacing.</div><div class="tags"><span class="tag">ROS 2</span><span class="tag">Autonomy</span><span class="tag">Navigation</span><span class="tag">C</span></div><span class="gh-link" onclick="xlink('https://github.com/mr-priyam')">→ GitHub</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- BLOG -->
+<section id="blog" class="s">
+  <div class="s-inner">
+    <div class="lbl">// 04. BLOG</div>
+    <h2 class="sec-title">Build Logs & Thoughts</h2>
+    <div class="blog-grid">
+      <div class="bc reveal"><div class="bc-date">// Coming soon</div><div class="bc-title">How I Built a LiDAR Maze Solver with ROS 2</div><div class="bc-ex">A deep dive into the sensor stack, path planning, and the late-night debugging sessions that made it work.</div><div class="bc-read">→ Read post</div></div>
+      <div class="bc reveal"><div class="bc-date">// Coming soon</div><div class="bc-title">PID Tuning a Face Tracker: What Actually Works</div><div class="bc-ex">Why PID is deceptively simple and what I wish I knew before tuning.</div><div class="bc-read">→ Read post</div></div>
+      <div class="bc reveal"><div class="bc-date">// Coming soon</div><div class="bc-title">Biomimetic Robots: IIT Gandhinagar Internship</div><div class="bc-ex">Lessons in hardware-software co-design from working on a tendon-driven elephant trunk robot.</div><div class="bc-read">→ Read post</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="s">
+  <div class="s-inner">
+    <div class="lbl">// 05. CONTACT</div>
+    <h2 class="sec-title">Get In Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Let's Talk Robotics</h3>
+        <p>Whether you're a recruiter, researcher, or fellow robotics enthusiast — feel free to reach out. Always open to internships, collaborations, and interesting conversations.</p>
+        <div class="clinks">
+          <a class="cl" href="mailto:priyam.juee@gmail.com"><span class="ico">✉</span> priyam.juee@gmail.com</a>
+          <a class="cl" href="https://github.com/mr-priyam" target="_blank"><span class="ico">⌥</span> github.com/mr-priyam</a>
+          <a class="cl" href="https://linkedin.com/in/priyam-adhikary" target="_blank"><span class="ico">◈</span> linkedin.com/in/priyam-adhikary</a>
+          <a class="cl" href="tel:+918389916827"><span class="ico">◎</span> +91 83899 16827</a>
+        </div>
+      </div>
+      <div class="form-wrap reveal">
+        <form id="cf" onsubmit="sendForm(event)">
+          <div class="fg"><label>NAME</label><input type="text" id="fn" placeholder="Your name" required/></div>
+          <div class="fg"><label>EMAIL</label><input type="email" id="fe" placeholder="your@email.com" required/></div>
+          <div class="fg"><label>MESSAGE</label><textarea id="fm" placeholder="What's on your mind?" required></textarea></div>
+          <button type="submit" class="btn btn-p" style="width:100%;margin-top:.2rem" id="sb">Send Message →</button>
+        </form>
+        <div id="success-box">
+          <div class="check">✓</div>
+          <div>
+            <p style="color:#fff;font-size:1rem;font-weight:600;margin-bottom:.4rem">Message Received!</p>
+            <p style="color:var(--muted);font-size:.85rem;line-height:1.7">Thanks for reaching out. Priyam will reply to <span id="reply-email" style="color:var(--cyan)"></span> soon.</p>
+          </div>
+          <button class="btn btn-o" style="font-size:.78rem;padding:.48rem 1.3rem" onclick="resetForm()">Send Another →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Built with curiosity · <span>Priyam Adhikary</span> · 2025</footer>
+
+<!-- SPLINE VIEWER (loads the real robot on deployed site) -->
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.86/build/spline-viewer.js"></script>
+
+<!-- THREE.JS for background particles -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── BG PARTICLES ──
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setClearColor(0x000000,0);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
+  cam.position.z=80;
+  const N=2000,geo=new THREE.BufferGeometry();
+  const pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  const clrs=[new THREE.Color(0x00f5ff),new THREE.Color(0x7b2fff),new THREE.Color(0x39ff14),new THREE.Color(0x1a1a3e)];
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*200;pos[i*3+1]=(Math.random()-.5)*200;pos[i*3+2]=(Math.random()-.5)*200;const c=clrs[Math.floor(Math.random()*clrs.length)];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.55,vertexColors:true,transparent:true,opacity:.7}));
+  scene.add(pts);
+  const grid=new THREE.Mesh(new THREE.PlaneGeometry(300,300,30,30),new THREE.MeshBasicMaterial({color:0x00f5ff,wireframe:true,transparent:true,opacity:.03}));
+  grid.rotation.x=-Math.PI/2;grid.position.y=-40;scene.add(grid);
+  const icoGrp=new THREE.Group();scene.add(icoGrp);
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(2+Math.random()*3,0),new THREE.MeshBasicMaterial({color:i%2===0?0x00f5ff:0x7b2fff,wireframe:true,transparent:true,opacity:.22}));m.position.set((Math.random()-.5)*120,(Math.random()-.5)*80,(Math.random()-.5)*60);m.userData.spd=(.002+Math.random()*.005)*(Math.random()<.5?1:-1);icoGrp.add(m);}
+  let mx=0,my=0;
+  window.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=-(e.clientY/innerHeight-.5)*2});
+  window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
+  let t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.005;pts.rotation.y=t*.1;pts.rotation.x=t*.04;cam.position.x+=(mx*8-cam.position.x)*.04;cam.position.y+=(my*5-cam.position.y)*.04;cam.lookAt(0,0,0);icoGrp.children.forEach(m=>{m.rotation.x+=m.userData.spd;m.rotation.y+=m.userData.spd*.7});renderer.render(scene,cam);})();
+})();
+
+// ── TYPEWRITER ──
+(function(){
+  const phrases=["ROS 2 Developer.","Autonomous Systems Builder.","Robotics Enthusiast.","Software Team Lead @ IRC.","EE @ Jadavpur University."];
+  let pi=0,ci=0,del=false;
+  const el=document.getElementById('tw');
+  function tick(){el.textContent=del?phrases[pi].slice(0,ci--):phrases[pi].slice(0,ci++);if(!del&&ci>phrases[pi].length)setTimeout(()=>{del=true},1400);else if(del&&ci<0){del=false;pi=(pi+1)%phrases.length;ci=0;}setTimeout(tick,del?45:80);}
+  tick();
+})();
+
+// ── SCROLL REVEAL + CARD TILT ──
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.card,.bc,.exp').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*6}deg) translateY(-6px)`;});
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+// ── NAV + LINKS ──
+function goto(id){const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+pageYOffset-70,behavior:'smooth'});}
+function xlink(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();document.body.removeChild(a);}
+
+// ── CONTACT FORM ──
+function sendForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('sb');
+  const name=document.getElementById('fn').value.trim();
+  const email=document.getElementById('fe').value.trim();
+  const msg=document.getElementById('fm').value.trim();
+  if(!name||!email||!msg) return;
+  btn.disabled=true; btn.textContent='Sending…';
+  setTimeout(()=>{
+    document.getElementById('reply-email').textContent=email;
+    document.getElementById('cf').style.display='none';
+    document.getElementById('success-box').style.display='flex';
+    btn.disabled=false; btn.textContent='Send Message →';
+  },1200);
+}
+function resetForm(){
+  document.getElementById('cf').reset();
+  document.getElementById('cf').style.display='flex';
+  document.getElementById('success-box').style.display='none';
+}
+
+// ── VIDEO MODAL ──
+let curSlot=null;
+function openVmod(i){curSlot=i;document.getElementById('vurl').value='';document.getElementById('vmod').classList.add('on');}
+function closeVmod(){document.getElementById('vmod').classList.remove('on');curSlot=null;}
+function saveVid(){
+  let url=document.getElementById('vurl').value.trim(),vid='';
+  try{const u=new URL(url);vid=u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v');}catch(e){}
+  if(!vid){alert('Invalid YouTube URL');return;}
+  document.getElementById('vid-'+curSlot).innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;
+  closeVmod();
+}
+document.getElementById('vmod').addEventListener('click',function(e){if(e.target===this)closeVmod();});
+</script>
+</body>
+</html>
